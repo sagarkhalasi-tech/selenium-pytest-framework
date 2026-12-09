@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Dynamic - Demo Shop{% endblock %}
+{% block content %}
+<h1>Dynamic loading</h1>
+<button id="start-btn">Start</button>
+<p id="loading" class="spinner" style="display:none">Loading...</p>
+<p id="loaded-text" style="display:none">Data loaded!</p>
+<script>
+  document.getElementById("start-btn").onclick = () => {
+    document.getElementById("start-btn").disabled = true;
+    document.getElementById("loading").style.display = "block";
+    setTimeout(() => {
+      document.getElementById("loading").style.display = "none";
+      document.getElementById("loaded-text").style.display = "block";
+    }, 1500);
+  };
+</script>
+{% endblock %}

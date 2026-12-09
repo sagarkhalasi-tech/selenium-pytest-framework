@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Demo Shop{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% if current_user %}
+<nav data-testid="navbar">
+  <strong>Demo Shop</strong>
+  <a id="nav-dashboard" href="{{ url_for('dashboard') }}">Dashboard</a>
+  <a id="nav-products" href="{{ url_for('products') }}">Products</a>
+  <a id="nav-cart" href="{{ url_for('cart') }}">Cart <span id="cart-badge" class="badge">{{ cart_count }}</span></a>
+  <a id="nav-upload" href="{{ url_for('upload') }}">Upload</a>
+  <a id="nav-alerts" href="{{ url_for('alerts') }}">Alerts</a>
+  <a id="nav-frames" href="{{ url_for('frames') }}">Frames</a>
+  <a id="nav-dynamic" href="{{ url_for('dynamic') }}">Dynamic</a>
+  <a id="nav-windows" href="{{ url_for('windows') }}">Windows</a>
+  <span class="spacer"></span>
+  <a id="nav-logout" href="{{ url_for('logout') }}">Logout</a>
+</nav>
+{% endif %}
+<main>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="flash {{ category }}" data-testid="flash">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

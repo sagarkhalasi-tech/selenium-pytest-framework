@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Frames - Demo Shop{% endblock %}
+{% block content %}
+<h1>Iframe example</h1>
+<p id="outer-text">This text is outside the iframe.</p>
+<iframe id="demo-frame" src="{{ url_for('frames_inner') }}" width="500" height="180" title="demo frame"></iframe>
+{% endblock %}

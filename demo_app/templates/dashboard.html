@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Demo Shop{% endblock %}
+{% block content %}
+<h1 id="welcome">Welcome, {{ display_name }}</h1>
+<div class="cards">
+  <div class="card"><div class="value" id="stat-products">{{ stats.products }}</div>Products</div>
+  <div class="card"><div class="value" id="stat-categories">{{ stats.categories }}</div>Categories</div>
+  <div class="card"><div class="value" id="stat-orders">{{ stats.orders }}</div>My orders</div>
+</div>
+{% endblock %}

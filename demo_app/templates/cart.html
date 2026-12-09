@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Cart - Demo Shop{% endblock %}
+{% block content %}
+<h1>Your cart</h1>
+{% if not lines %}
+  <p id="cart-empty">Your cart is empty</p>
+{% else %}
+<table id="cart-table">
+  <thead><tr><th>Name</th><th>Price</th><th>Quantity</th><th>Line total</th><th></th></tr></thead>
+  <tbody>
+  {% for p, qty in lines %}
+  <tr data-testid="cart-row" data-id="{{ p.id }}">
+    <td class="col-name">{{ p.name }}</td>
+    <td class="col-price">${{ '%.2f'|format(p.price) }}</td>
+    <td>
+      <form method="post" action="{{ url_for('cart_update', product_id=p.id) }}">
+        <input class="qty-input" name="quantity" type="number" min="0" value="{{ qty }}" style="width:60px">
+        <button class="update-qty" type="submit">Update</button>
+      </form>
+    </td>
+    <td class="col-line-total">${{ '%.2f'|format(p.price * qty) }}</td>
+    <td>
+      <form method="post" action="{{ url_for('cart_remove', product_id=p.id) }}">
+        <button class="remove-item" type="submit">Remove</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p>Subtotal: <span id="subtotal">${{ '%.2f'|format(totals.subtotal) }}</span></p>
+<p>Tax (8%): <span id="tax">${{ '%.2f'|format(totals.tax) }}</span></p>
+<p><strong>Total: <span id="total">${{ '%.2f'|format(totals.total) }}</span></strong></p>
+<a id="checkout-link" href="{{ url_for('checkout') }}"><button type="button">Checkout</button></a>
+{% endif %}
+{% endblock %}

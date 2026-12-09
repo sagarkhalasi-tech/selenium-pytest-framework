@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Upload - Demo Shop{% endblock %}
+{% block content %}
+<h1>File upload</h1>
+<form method="post" enctype="multipart/form-data" id="upload-form">
+  <input id="file-input" name="file" type="file">
+  <button id="upload-button" type="submit">Upload</button>
+</form>
+{% if result %}
+<p id="upload-result" class="success">Uploaded: <span id="uploaded-name">{{ result.name }}</span>
+  (<span id="uploaded-size">{{ result.size }}</span> bytes, <span id="uploaded-lines">{{ result.lines }}</span> lines)</p>
+{% endif %}
+{% if error %}<p id="upload-error" class="error" role="alert">{{ error }}</p>{% endif %}
+{% endblock %}

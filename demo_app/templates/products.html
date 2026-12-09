@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Products - Demo Shop{% endblock %}
+{% block content %}
+<h1>Products</h1>
+<form method="get" id="filter-form">
+  <input id="search-input" name="q" type="text" placeholder="Search by name" value="{{ search }}">
+  <select id="category-filter" name="category">
+    <option value="">All categories</option>
+    {% for c in categories %}<option value="{{ c }}" {% if c == category %}selected{% endif %}>{{ c }}</option>{% endfor %}
+  </select>
+  <input type="hidden" name="sort" value="{{ sort }}">
+  <input type="hidden" name="order" value="{{ order }}">
+  <button id="apply-filter" type="submit">Apply</button>
+</form>
+{% macro sort_link(field, label) %}
+  {% set next_order = 'desc' if (sort == field and order == 'asc') else 'asc' %}
+  <a id="sort-{{ field }}" data-testid="sort-{{ field }}"
+     href="{{ url_for('products', sort=field, order=next_order, category=category, q=search) }}">{{ label }}{% if sort == field %} {{ '▲' if order == 'asc' else '▼' }}{% endif %}</a>
+{% endmacro %}
+<table id="products-table" data-testid="products-table">
+  <thead>
+    <tr>
+      <th>{{ sort_link('name', 'Name') }}</th>
+      <th>{{ sort_link('category', 'Category') }}</th>
+      <th>{{ sort_link('price', 'Price') }}</th>
+      <th>{{ sort_link('stock', 'Stock') }}</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in items %}
+    <tr data-testid="product-row" data-id="{{ p.id }}">
+      <td class="col-name">{{ p.name }}</td>
+      <td class="col-category">{{ p.category }}</td>
+      <td class="col-price">${{ '%.2f'|format(p.price) }}</td>
+      <td class="col-stock">{{ p.stock }}</td>
+      <td>
+        <form method="post" action="{{ url_for('cart_add', product_id=p.id) }}">
+          <button class="add-to-cart" type="submit">Add to cart</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% if not items %}<p id="no-results">No products found</p>{% endif %}
+<p id="result-count">{{ items|length }} product(s)</p>
+{% endblock %}

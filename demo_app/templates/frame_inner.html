@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Inner frame</title></head>
+<body>
+  <h2 id="frame-heading">Inside the frame</h2>
+  <input id="frame-input" type="text" placeholder="Type here">
+  <button id="frame-button">Say hello</button>
+  <p id="frame-result"></p>
+  <script>
+    document.getElementById("frame-button").onclick = () => {
+      document.getElementById("frame-result").textContent = "Hello, " + document.getElementById("frame-input").value;
+    };
+  </script>
+</body></html>

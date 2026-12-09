@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Alerts - Demo Shop{% endblock %}
+{% block content %}
+<h1>JavaScript alerts</h1>
+<button id="alert-btn">Show alert</button>
+<button id="confirm-btn">Show confirm</button>
+<button id="prompt-btn">Show prompt</button>
+<p>Result: <span id="alert-result">nothing yet</span></p>
+<script>
+  const out = document.getElementById("alert-result");
+  document.getElementById("alert-btn").onclick = () => { alert("Hello from the demo shop"); out.textContent = "alert closed"; };
+  document.getElementById("confirm-btn").onclick = () => { out.textContent = confirm("Are you sure?") ? "confirmed" : "cancelled"; };
+  document.getElementById("prompt-btn").onclick = () => {
+    const name = prompt("What is your name?");
+    out.textContent = name === null ? "prompt cancelled" : "hello " + name;
+  };
+</script>
+{% endblock %}

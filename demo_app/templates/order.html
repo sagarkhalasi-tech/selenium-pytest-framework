@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Order - Demo Shop{% endblock %}
+{% block content %}
+{% if order %}
+<h1 id="order-heading">Thank you for your order!</h1>
+<p>Order number: <span id="order-id">{{ order.id }}</span></p>
+<p>Total paid: <span id="order-paid">${{ '%.2f'|format(order.total) }}</span></p>
+{% else %}
+<h1>Order not found</h1>
+{% endif %}
+{% endblock %}

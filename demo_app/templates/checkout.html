@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Checkout - Demo Shop{% endblock %}
+{% block content %}
+<h1>Checkout</h1>
+<p>Order total: <strong id="order-total">${{ '%.2f'|format(totals.total) }}</strong> ({{ lines|length }} item type(s))</p>
+<form method="post" id="checkout-form" novalidate>
+  <div class="form-row"><label>Full name <input id="full_name" name="full_name" value="{{ form.full_name }}"></label>
+    {% if errors.full_name %}<span class="field-error" id="error-full_name">{{ errors.full_name }}</span>{% endif %}</div>
+  <div class="form-row"><label>Address <input id="address" name="address" value="{{ form.address }}"></label>
+    {% if errors.address %}<span class="field-error" id="error-address">{{ errors.address }}</span>{% endif %}</div>
+  <div class="form-row"><label>Country
+    <select id="country" name="country">
+      {% for c in countries %}<option value="{{ c }}" {% if c == form.country %}selected{% endif %}>{{ c }}</option>{% endfor %}
+    </select></label></div>
+  <div class="form-row"><label>Card number <input id="card_number" name="card_number" value="{{ form.card_number }}"></label>
+    {% if errors.card_number %}<span class="field-error" id="error-card_number">{{ errors.card_number }}</span>{% endif %}</div>
+  <button id="place-order" type="submit">Place order</button>
+</form>
+{% endblock %}
