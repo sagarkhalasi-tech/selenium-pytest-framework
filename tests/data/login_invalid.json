@@ -1,0 +1,8 @@
+[
+  {"id": "empty_username", "username": "", "password": "secret123", "error": "Username is required"},
+  {"id": "empty_password", "username": "standard_user", "password": "", "error": "Password is required"},
+  {"id": "wrong_password", "username": "standard_user", "password": "wrong", "error": "Invalid username or password"},
+  {"id": "unknown_user", "username": "ghost", "password": "secret123", "error": "Invalid username or password"},
+  {"id": "locked_user", "username": "locked_user", "password": "secret123", "error": "Sorry, this user has been locked out"},
+  {"id": "sql_injection_text", "username": "' OR 1=1 --", "password": "x", "error": "Invalid username or password"}
+]
