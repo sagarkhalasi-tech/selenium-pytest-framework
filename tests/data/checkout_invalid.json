@@ -1,0 +1,6 @@
+[
+  {"id": "missing_name", "full_name": "", "address": "1 Main St", "card_number": "4111111111111111", "field": "full_name", "error": "Full name is required"},
+  {"id": "missing_address", "full_name": "Sagar", "address": "", "card_number": "4111111111111111", "field": "address", "error": "Address is required"},
+  {"id": "short_card", "full_name": "Sagar", "address": "1 Main St", "card_number": "4111", "field": "card_number", "error": "Card number must have 16 digits"},
+  {"id": "letters_in_card", "full_name": "Sagar", "address": "1 Main St", "card_number": "abcdabcdabcdabcd", "field": "card_number", "error": "Card number must have 16 digits"}
+]

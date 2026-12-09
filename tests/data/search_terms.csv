@@ -1,0 +1,6 @@
+id,term,expected_names
+mouse,mouse,Wireless Mouse
+case_insensitive,LAMP,Desk Lamp
+partial,Python,Python Testing Book
+two_matches,Co,Clean Code|Coffee Mug|Selenium Cookbook
+no_match,zzzz,
