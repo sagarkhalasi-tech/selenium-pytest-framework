@@ -1,0 +1,8 @@
+[
+  {"id": "name_asc", "field": "name", "descending": false},
+  {"id": "name_desc", "field": "name", "descending": true},
+  {"id": "price_asc", "field": "price", "descending": false},
+  {"id": "price_desc", "field": "price", "descending": true},
+  {"id": "stock_asc", "field": "stock", "descending": false},
+  {"id": "category_asc", "field": "category", "descending": false}
+]
