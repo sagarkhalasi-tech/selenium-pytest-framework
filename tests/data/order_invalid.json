@@ -1,0 +1,8 @@
+[
+  {"id": "empty_items", "payload": {"items": []}, "status": 400, "message": "non-empty list"},
+  {"id": "missing_items", "payload": {}, "status": 400, "message": "non-empty list"},
+  {"id": "zero_quantity", "payload": {"items": [{"product_id": 1, "quantity": 0}]}, "status": 400, "message": "positive integer"},
+  {"id": "negative_quantity", "payload": {"items": [{"product_id": 1, "quantity": -3}]}, "status": 400, "message": "positive integer"},
+  {"id": "text_quantity", "payload": {"items": [{"product_id": 1, "quantity": "two"}]}, "status": 400, "message": "positive integer"},
+  {"id": "unknown_product", "payload": {"items": [{"product_id": 777, "quantity": 1}]}, "status": 404, "message": "not found"}
+]

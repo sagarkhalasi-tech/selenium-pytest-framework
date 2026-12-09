@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   lint-and-unit:
@@ -23,7 +28,7 @@ jobs:
       - name: Unit tests
         run: pytest -m unit
 
-  ui-tests:
+  api-tests:
     needs: lint-and-unit
     runs-on: ubuntu-latest
     env:
@@ -36,5 +41,52 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-dev.txt
       - run: pip install -r requirements-dev.txt
-      - name: UI tests (Chrome, headless)
-        run: pytest -m ui -n 2 --browser chrome
+      - name: API tests (no browser)
+        run: >
+          pytest -m api -n 2
+          --alluredir=reports/allure-results
+          --html=reports/api-report.html --self-contained-html
+      - name: Upload API reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-reports
+          path: reports/
+          if-no-files-found: ignore
+
+  ui-tests:
+    needs: lint-and-unit
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, firefox]
+    env:
+      TEST_ENV: ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - name: UI tests (${{ matrix.browser }}, headless, 2 workers, 1 rerun)
+        run: >
+          pytest -m ui -n 2 --browser ${{ matrix.browser }}
+          --reruns 1 --reruns-delay 1
+          --alluredir=reports/allure-results
+          --html=reports/ui-report-${{ matrix.browser }}.html --self-contained-html
+      - name: Build Allure HTML report
+        if: always()
+        continue-on-error: true
+        run: |
+          npm install --global allure-commandline
+          allure generate reports/allure-results --output reports/allure-report --clean
+      - name: Upload UI reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-reports-${{ matrix.browser }}
+          path: reports/
+          if-no-files-found: ignore
