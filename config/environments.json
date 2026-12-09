@@ -1,0 +1,29 @@
+{
+  "local": {
+    "browser": "chrome",
+    "headless": true,
+    "timeout": 10,
+    "window_size": "1366x768",
+    "base_url": "",
+    "grid_url": "",
+    "browser_app_host": "127.0.0.1"
+  },
+  "ci": {
+    "browser": "chrome",
+    "headless": true,
+    "timeout": 15,
+    "window_size": "1366x768",
+    "base_url": "",
+    "grid_url": "",
+    "browser_app_host": "127.0.0.1"
+  },
+  "grid": {
+    "browser": "chrome",
+    "headless": true,
+    "timeout": 20,
+    "window_size": "1366x768",
+    "base_url": "",
+    "grid_url": "http://localhost:4444/wd/hub",
+    "browser_app_host": "host.docker.internal"
+  }
+}
