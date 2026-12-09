@@ -1,0 +1,42 @@
+# Optional: run the browsers inside Docker with Selenium Grid.
+#   docker compose -f docker-compose.grid.yml up -d
+#   TEST_ENV=grid pytest -m ui -n 4 --browser chrome
+# The tests start the demo app on your machine; the browsers reach it through host.docker.internal.
+services:
+  selenium-hub:
+    image: selenium/hub:4.25.0
+    ports:
+      - "4444:4444"
+    healthcheck:
+      test: ["CMD", "/opt/bin/check-grid.sh", "--host", "0.0.0.0", "--port", "4444"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  chrome:
+    image: selenium/node-chrome:4.25.0
+    shm_size: 2gb
+    depends_on:
+      - selenium-hub
+    environment:
+      SE_EVENT_BUS_HOST: selenium-hub
+      SE_EVENT_BUS_PUBLISH_PORT: "4442"
+      SE_EVENT_BUS_SUBSCRIBE_PORT: "4443"
+      SE_NODE_MAX_SESSIONS: "4"
+      SE_NODE_OVERRIDE_MAX_SESSIONS: "true"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  firefox:
+    image: selenium/node-firefox:4.25.0
+    shm_size: 2gb
+    depends_on:
+      - selenium-hub
+    environment:
+      SE_EVENT_BUS_HOST: selenium-hub
+      SE_EVENT_BUS_PUBLISH_PORT: "4442"
+      SE_EVENT_BUS_SUBSCRIBE_PORT: "4443"
+      SE_NODE_MAX_SESSIONS: "4"
+      SE_NODE_OVERRIDE_MAX_SESSIONS: "true"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
